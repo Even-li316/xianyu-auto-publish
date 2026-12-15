@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh">
+<head><meta charset="utf-8"><title>mock goofish publish</title>
+<style>
+  body { font: 15px/1.5 sans-serif; padding: 24px; max-width: 720px; }
+  .row { margin: 14px 0; }
+  [contenteditable] { border: 1px solid #999; min-height: 90px; padding: 10px; }
+  .categoryList { border: 1px solid #999; padding: 8px; cursor: pointer; }
+  .ant-select-item-option { display: inline-block; padding: 4px 12px; border: 1px solid #ccc; margin: 4px; cursor: pointer; }
+  button { width: 160px; height: 44px; }
+  .hidden { display: none; }
+</style></head>
+<body>
+  <h3>模拟闲鱼发布页（测试用，不是真实页面）</h3>
+  <div class="row"><input type="file" id="file" multiple></div>
+  <div class="row">
+    <div contenteditable="true" id="editor"></div>
+    <div id="counter">0/1500</div>
+  </div>
+  <div class="row">
+    <div class="categoryList" id="catBox" onclick="document.getElementById('catPanel').classList.remove('hidden')">分类：请选择</div>
+    <div id="catPanel" class="hidden">
+      <div class="ant-select-item-option">医疗美容服务</div>
+      <div class="ant-select-item-option">电子资料</div>
+      <div class="ant-select-item-option">其他服务</div>
+    </div>
+  </div>
+  <div class="row"><input placeholder="0.00" id="price"></div>
+  <div class="row"><div id="ship">包邮</div><div id="noship">无需邮寄</div></div>
+  <div class="row"><button id="publishBtn">发布</button></div>
+  <pre id="out"></pre>
+  <script>
+    const ed = document.getElementById('editor');
+    ed.addEventListener('input', () => {
+      document.getElementById('counter').textContent = ed.innerText.length + '/1500';
+    });
+    document.getElementById('catPanel').querySelectorAll('.ant-select-item-option').forEach(o => {
+      o.addEventListener('click', () => {
+        document.getElementById('catBox').textContent = '分类：' + o.textContent.trim();
+      });
+    });
+    document.getElementById('noship').addEventListener('click', () => {
+      document.getElementById('noship').textContent = '✓ 无需邮寄';
+    });
+    document.getElementById('publishBtn').addEventListener('click', () => {
+      const ok = ed.innerText.length > 0 && document.getElementById('price').value;
+      document.getElementById('out').textContent = JSON.stringify({
+        desc: ed.innerText.length, price: document.getElementById('price').value,
+        cat: document.getElementById('catBox').textContent, published: !!ok
+      });
+      if (ok) { history.pushState({}, '', 'mock_publish.html?item?id=1'); }
+    });
+  </script>
+</body>
+</html>

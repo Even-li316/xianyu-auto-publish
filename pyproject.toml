@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xianyu-auto-publish"
+version = "0.1.0"
+description = "Publish Goofish (闲鱼) listings from the command line, reusing your own logged-in browser over CDP."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["websockets>=12"]
+
+[project.scripts]
+xianyu-publish = "xianyu_auto_publish.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xianyu_auto_publish*"]
